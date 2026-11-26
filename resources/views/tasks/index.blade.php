@@ -9,10 +9,16 @@
         </a>
     </x-page-header>
 
-    @if(session('success'))
-    <x-alert>
-        {{ session('success') }}
-    </x-alert>
+     @if(session('success'))
+        <x-alert>
+            {{ session('success') }}
+        </x-alert>
+    @endif
+
+    @if(session('error'))
+        <x-alert>
+            {{ session('error') }}
+        </x-alert>
     @endif
 
     <div class="card">
@@ -57,23 +63,27 @@
                                     View
                                 </a>
 
-                                <a href="{{ route('tasks.edit', $task) }}"
-                                    class="btn btn-secondary">
-                                    Edit
-                                </a>
+                                @if(auth()->user()->can('manage-task', $task))
 
-                                <form action="{{ route('tasks.destroy', $task) }}"
-                                    method="POST"
-                                    onsubmit="return confirm('Delete this task?')">
+                                    <a href="{{ route('tasks.edit', $task) }}"
+                                        class="btn btn-secondary">
+                                        Edit
+                                    </a>
 
-                                    @csrf
-                                    @method('DELETE')
+                                    <form action="{{ route('tasks.destroy', $task) }}"
+                                        method="POST"
+                                        onsubmit="return confirm('Delete this task?')">
 
-                                    <button class="btn btn-danger">
-                                        Delete
-                                    </button>
+                                        @csrf
+                                        @method('DELETE')
 
-                                </form>
+                                        <button class="btn btn-danger">
+                                            Delete
+                                        </button>
+
+                                    </form>
+
+                                 @endif
 
                             </div>
                         </td>
