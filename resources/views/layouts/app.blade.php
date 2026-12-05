@@ -42,10 +42,33 @@
 <body>
 <nav class="navbar navbar-expand navbar-dark app-navbar mb-4">
     <div class="container">
-        <a class="navbar-brand" href="{{ route('students.index') }}">Training Institute</a>
-        <div class="navbar-nav">
-            <a class="nav-link {{ request()->routeIs('students.*') ? 'active' : '' }}" href="{{ route('students.index') }}">Students</a>
-            <a class="nav-link {{ request()->routeIs('courses.*') ? 'active' : '' }}" href="{{ route('courses.index') }}">Courses</a>
+        <a class="navbar-brand" href="{{ url('/') }}">Training Institute</a>
+
+        <div class="navbar-nav ms-auto">
+
+            @auth
+                <a class="nav-link {{ request()->routeIs('students.*') ? 'active' : '' }}"
+                   href="{{ route('students.index') }}">Students</a>
+
+                <a class="nav-link {{ request()->routeIs('courses.*') ? 'active' : '' }}"
+                   href="{{ route('courses.index') }}">Courses</a>
+
+                <span class="nav-link text-white">
+                    Welcome, {{ Auth::user()->name }}
+                </span>
+
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit" class="btn btn-light btn-sm mt-1">
+                        Logout
+                    </button>
+                </form>
+
+            @else
+                <a class="nav-link" href="{{ route('login') }}">Login</a>
+                <a class="nav-link" href="{{ url('/register') }}">Register</a>
+            @endauth
+
         </div>
     </div>
 </nav>
